@@ -78,9 +78,3 @@ To add a mob, append a row with the same columns. The dashboard rebuilds the tre
 4. `d3.tree()` computes the layout. Leaf nodes are offset horizontally by `maxDamage`.
 5. Links, glyphs, and labels are drawn in an SVG. Click and hover handlers manage selection and tooltips.
 6. Selected mobs are plotted on a scatter plot with linear axes for health and damage.
-
-## Possible Improvements
-
-- Add filtering by behavior type, version, or spawn behavior.
-- Replace the CDN dependency with a locally bundled copy of D3.
-- Add automated tests for the data-cleaning and hierarchy-building logic.
