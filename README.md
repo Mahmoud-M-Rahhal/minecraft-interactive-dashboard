@@ -4,28 +4,36 @@ An interactive, browser-based data visualization for exploring and comparing Min
 
 ## Features
 
-**Hierarchical mob tree** 
-Mobs are grouped by behavior type (Peaceful, Hostile, Conditional), then by spawn behavior, then by reproductive requirement. Each branch is laid out with `d3.tree()`, and leaf depth is scaled by each mob's max damage.
-
-**Encoded mob glyphs** 
-Each mob is drawn as a circle sized by health points and a star sized by max damage. Circle color reflects behavior type.
-
-**Compare view**
-Clicking a mob in the tree adds it to a scatter plot of health points (x) against max damage (y). Clicking again removes it. The lineage from each selected mob back to the root is highlighted in the tree.
-
-**Rich tooltips.**
-Hovering a mob shows its health, damage, reproductive requirement, debut date, and Minecraft version.
-
-**Data cleaning.**
-Text fields are trimmed, and numeric fields are coerced with safe defaults before rendering.
+- **Hierarchical mob tree.** Mobs are grouped by behavior type (Peaceful, Hostile, Conditional), then by spawn behavior, then by reproductive requirement. Each branch is laid out with `d3.tree()`, and leaf depth is scaled by each mob's max damage.
+- **Encoded mob glyphs.** Each mob is drawn as a circle sized by health points and a star sized by max damage. Circle color reflects behavior type.
+- **Compare view.** Clicking a mob in the tree adds it to a scatter plot of health points (x) against max damage (y). Clicking again removes it. The lineage from each selected mob back to the root is highlighted in the tree.
+- **Rich tooltips.** Hovering a mob shows its health, damage, reproductive requirement, debut date, and Minecraft version.
+- **Data cleaning.** Text fields are trimmed, and numeric fields are coerced with safe defaults before rendering.
 
 ## Tech Stack
 
-Visualization: D3.js v7 (loaded from CDN)
-Logic: Vanilla JavaScript (ES2015+)
-Structure: HTML5
-Styling: CSS3 with a custom Minecraft font and animations
-Data: CSV (`Data/Mobs.csv`)
+| Layer | Technology |
+| --- | --- |
+| Visualization | D3.js v7 (loaded from CDN) |
+| Logic | Vanilla JavaScript (ES2015+) |
+| Structure | HTML5 |
+| Styling | CSS3 with a custom Minecraft font and animations |
+| Data | CSV (`Data/Mobs.csv`) |
+
+There is no build step and no package manager. The project is a static site.
+
+## Project Structure
+
+```
+.
+├── index.html        # Page layout and containers for the tree and scatter plot
+├── dashboard.js      # Data loading, tree and scatter rendering, and interactions
+├── style.css         # Styling, font, and layout
+├── Data/
+│   └── Mobs.csv      # Mob dataset (ID, name, behavior, health, damage, version, ...)
+├── Images/           # Logo and background images
+└── Fonts/            # Minecraft-style font
+```
 
 ## Getting Started
 
@@ -70,3 +78,9 @@ To add a mob, append a row with the same columns. The dashboard rebuilds the tre
 4. `d3.tree()` computes the layout. Leaf nodes are offset horizontally by `maxDamage`.
 5. Links, glyphs, and labels are drawn in an SVG. Click and hover handlers manage selection and tooltips.
 6. Selected mobs are plotted on a scatter plot with linear axes for health and damage.
+
+## Possible Improvements
+
+- Add filtering by behavior type, version, or spawn behavior.
+- Replace the CDN dependency with a locally bundled copy of D3.
+- Add automated tests for the data-cleaning and hierarchy-building logic.
